@@ -491,3 +491,26 @@ def test_invalid_short_term_strategy() -> None:
     assert str(err.value) == (
         "Invalid short_term_strategy. Must be in ['best', 'base', 'worst']."
     )
+
+
+@pytest.mark.parametrize("strategy", ["best", "base", "worst"])
+def test_get_ratings_from_scores_shortterm_handles_invalid_and_boundary_scores(
+    strategy: str,
+) -> None:
+    """Out-of-range, missing and non-numeric scores map to NA like single values."""
+    scores = pd.Series([0, 1, 7, 10.4, 22, 23, np.nan, "abc"], dtype=object)
+    expected = [
+        rtg.get_ratings_from_scores(
+            x,
+            rating_provider="SP",
+            tenor="short-term",
+            short_term_strategy=strategy,
+        )
+        if isinstance(x, (int, float)) and not pd.isna(x)
+        else pd.NA
+        for x in scores
+    ]
+    act = rtg.get_ratings_from_scores(
+        scores, rating_provider="SP", tenor="short-term", short_term_strategy=strategy
+    )
+    assert_series_equal(act, pd.Series(expected, name="rtg_SP"), check_dtype=False)

@@ -361,19 +361,20 @@ def get_ratings_from_scores(
             return pd.Series(
                 data=rating_scores.map(rtg_dict), name=f"rtg_{rating_provider}"
             )
-        out = []
-        for score in rating_scores:
-            try:
-                out.append(
-                    rtg_dict.loc[
-                        (score >= rtg_dict["MinScore"])
-                        & (score <= rtg_dict["MaxScore"]),
-                        "Rating",
-                    ].iloc[0]
-                )
-            except (IndexError, TypeError):
-                out.append(pd.NA)
-        return pd.Series(data=out, name=f"rtg_{rating_provider}")
+        # Match all scores against all score bands at once and take the first
+        # matching band per score (non-numeric or unmatched scores -> pd.NA).
+        scores = pd.to_numeric(rating_scores, errors="coerce").to_numpy(
+            dtype=float, na_value=np.nan
+        )[:, np.newaxis]
+        in_band = (scores >= rtg_dict["MinScore"].to_numpy(dtype=float)) & (
+            scores <= rtg_dict["MaxScore"].to_numpy(dtype=float)
+        )
+        out = np.where(
+            in_band.any(axis=1),
+            rtg_dict["Rating"].to_numpy(dtype=object)[in_band.argmax(axis=1)],
+            pd.NA,
+        )
+        return pd.Series(data=out.tolist(), name=f"rtg_{rating_provider}")
 
     if isinstance(rating_scores, pd.DataFrame):
         if rating_provider is None:
