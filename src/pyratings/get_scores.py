@@ -137,6 +137,7 @@ translation table will be used:
 from __future__ import annotations  # required for Python < 3.10
 
 import sqlite3
+from functools import lru_cache
 
 import numpy as np
 import pandas as pd
@@ -331,6 +332,35 @@ def get_scores_from_ratings(
         )
 
 
+@lru_cache(maxsize=1)
+def _get_warf_lower_bounds() -> np.ndarray:
+    """Load the lower WARF bound of each rating score (ordered by score) once."""
+    connection = sqlite3.connect(RATINGS_DB)
+    try:
+        rows = connection.execute(
+            "SELECT MinWARF FROM WARFs ORDER BY RatingScore"
+        ).fetchall()
+    finally:
+        connection.close()
+    return np.array([row[0] for row in rows], dtype=float)
+
+
+def _get_scores_from_warf_vectorized(warf: pd.Series) -> pd.Series:
+    """Translate a numeric series of WARFs into rating scores in one pass.
+
+    Equivalent to looking up each value with
+    ``MinWARF <= warf < MaxWARF`` (and ``warf == 10_000`` -> 22), but without
+    a database round trip per element.
+    """
+    values = warf.to_numpy(dtype=float, na_value=np.nan)
+    lower_bounds = _get_warf_lower_bounds()
+    scores = np.searchsorted(lower_bounds, values, side="right").astype(float)
+    scores[~((values >= 1) & (values <= 10_000))] = np.nan
+    if not np.isnan(scores).any():
+        return pd.Series(scores.astype(np.int64), index=warf.index, name=warf.name)
+    return pd.Series(scores, index=warf.index, name=warf.name)
+
+
 def get_scores_from_warf(
     warf: float | pd.Series | pd.DataFrame,
 ) -> int | float | pd.Series | pd.DataFrame:
@@ -417,9 +447,19 @@ def get_scores_from_warf(
         return _get_scores_from_warf_db(warf)
 
     if isinstance(warf, pd.Series):
-        rating_scores = warf.apply(_get_scores_from_warf_db)
+        if pd.api.types.is_numeric_dtype(warf) and not pd.api.types.is_bool_dtype(warf):
+            rating_scores = _get_scores_from_warf_vectorized(warf)
+        else:
+            rating_scores = warf.apply(_get_scores_from_warf_db)
         rating_scores.name = "rtg_score"
         return rating_scores
 
     if isinstance(warf, pd.DataFrame):
-        return warf.map(_get_scores_from_warf_db).add_prefix("rtg_score_")
+        return warf.apply(
+            lambda col: (
+                _get_scores_from_warf_vectorized(col)
+                if pd.api.types.is_numeric_dtype(col)
+                and not pd.api.types.is_bool_dtype(col)
+                else col.map(_get_scores_from_warf_db)
+            )
+        ).add_prefix("rtg_score_")
