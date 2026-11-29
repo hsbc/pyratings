@@ -342,3 +342,15 @@ def test_get_scores_from_invalid_warf_df() -> None:
     expectations.columns = ["rtg_score_Fitch", "rtg_score_DBRS"]
     # noinspection PyTypeChecker
     assert_frame_equal(act, expectations)
+
+
+def test_get_scores_from_warf_series_matches_scalar_lookup() -> None:
+    """Vectorized series path must agree with the scalar lookup on all bounds."""
+    warf = pd.Series(
+        [-1, 0.5, 1, 4.999, 5, 15, 309.99, 310, 1993, 9998.5, 9999.49, 9999.5]
+        + [9999.999, 10_000, 10_000.1, np.nan]
+    )
+    expected = pd.Series(
+        [rtg.get_scores_from_warf(float(x)) for x in warf], name="rtg_score"
+    )
+    assert_series_equal(rtg.get_scores_from_warf(warf), expected, check_dtype=False)
