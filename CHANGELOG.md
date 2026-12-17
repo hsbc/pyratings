@@ -6,6 +6,11 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
 
 ## [Unreleased]
 
+### Fixed
+
+- `get_pure_ratings` no longer modifies the values and the name of a `pd.Series`
+  passed in by the caller; it now works on a copy.
+
 ## [0.6.2] - 2025-06-16
 
 ### Improved

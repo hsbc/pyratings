@@ -92,9 +92,26 @@ def test_get_pure_ratings_series(
 def test_get_pure_ratings_series_with_nan() -> None:
     """It returns the unchanged input series, i.e. no cleaning at all."""
     series = conftest.input_invalid_df.iloc[:, 0].copy()
-    series.name = "Fitch_clean"
+    series.name = "Fitch"
+    exp = series.copy()
+    exp.name = "Fitch_clean"
 
-    assert_series_equal(rtg.get_pure_ratings(series), series)
+    assert_series_equal(rtg.get_pure_ratings(series), exp)
+
+
+def test_get_pure_ratings_series_does_not_modify_input() -> None:
+    """It leaves the values and the name of the input series untouched."""
+    series = pd.Series(
+        data=["BB+ *-", "AA- (Developing)", 5, "(P)A+", "BBBu"], name="rtg_SP"
+    )
+    original = series.copy()
+
+    act = rtg.get_pure_ratings(series)
+
+    assert act is not series
+    assert_series_equal(series, original)
+    assert act.to_list() == ["BB+", "AA-", 5, "A+", "BBB"]
+    assert act.name == "rtg_SP_clean"
 
 
 def test_get_pure_ratings_df() -> None:
