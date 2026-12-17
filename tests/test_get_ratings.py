@@ -346,7 +346,7 @@ def test_get_ratings_from_scores_df_with_explicit_rating_provider_longterm() -> 
         tenor="long-term",
     )
     # noinspection PyTypeChecker
-    assert_frame_equal(act, exp_lt)
+    assert_frame_equal(act, exp_lt, check_dtype=False)
 
 
 @pytest.mark.parametrize("strategy", conftest.st_strategies)
@@ -388,7 +388,7 @@ def test_get_ratings_from_scores_df_by_inferring_rating_provider_longterm() -> N
         rating_scores=conftest.lt_scores_df_wide_with_err_row
     )
     # noinspection PyTypeChecker
-    assert_frame_equal(act, exp_lt)
+    assert_frame_equal(act, exp_lt, check_dtype=False)
 
 
 @pytest.mark.parametrize("strategy", conftest.st_strategies)
@@ -434,7 +434,7 @@ def test_get_ratings_from_scores_df_by_inferring_rating_provider_lt_float() -> N
     )
     act = rtg.get_ratings_from_scores(rating_scores=scores_df_wide_float)
     # noinspection PyTypeChecker
-    assert_frame_equal(act, exp_lt)
+    assert_frame_equal(act, exp_lt, check_dtype=False)
 
 
 @pytest.mark.parametrize("tenor", ["long-term", "short-term"])
@@ -466,7 +466,7 @@ def test_get_ratings_from_warf_df() -> None:
     """It returns a dataframe with human-readable long-term ratings and NaNs."""
     act = rtg.get_ratings_from_warf(warf=conftest.warf_df_wide_with_err_row)
     # noinspection PyTypeChecker
-    assert_frame_equal(act, exp_lt)
+    assert_frame_equal(act, exp_lt, check_dtype=False)
 
 
 def test_get_ratings_from_invalid_warf_df() -> None:

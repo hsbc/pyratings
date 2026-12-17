@@ -79,7 +79,7 @@ def get_pure_ratings(
     4     NaN
     5    CCC+
     6     BB+
-    Name: rtg_SP_clean, dtype: object
+    Name: rtg_SP_clean, dtype: ...
 
     Cleaning a `pd.DataFrame`:
 
@@ -109,7 +109,7 @@ def get_pure_ratings(
       rtg_SP_clean rtg_Fitch_clean
     0          BB+             BB+
     1          BBB             BBB
-    2          NaN            <NA>
+    2          NaN             ...
     3          AA-             AA-
     4          NaN             NaN
     5         CCC+            CCC+

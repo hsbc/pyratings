@@ -264,7 +264,7 @@ def consolidate_ratings(
     2    Aa1
     3    Ba3
     4    Ca
-    Name: best_rtg, dtype: object
+    Name: best_rtg, dtype: ...
 
     Identify the second-best ratings:
 
@@ -279,7 +279,7 @@ def consolidate_ratings(
     2    AA
     3    BBL
     4    C
-    Name: second_best_rtg, dtype: object
+    Name: second_best_rtg, dtype: ...
 
     Identify the worst ratings:
 
@@ -293,7 +293,7 @@ def consolidate_ratings(
     2    AA-
     3    B+
     4    C
-    Name: worst_rtg, dtype: object
+    Name: worst_rtg, dtype: ...
 
     """
     func = {
@@ -367,7 +367,7 @@ def get_best_ratings(
     2    AA+
     3    BB-
     4    CC
-    Name: best_rtg, dtype: object
+    Name: best_rtg, dtype: ...
 
     """
     ratings_series = consolidate_ratings(
@@ -434,7 +434,7 @@ def get_second_best_ratings(
     2     AA
     3    BB-
     4      C
-    Name: second_best_rtg, dtype: object
+    Name: second_best_rtg, dtype: ...
 
     """
     ratings_series = consolidate_ratings(
@@ -499,7 +499,7 @@ def get_worst_ratings(
     2    AA-
     3     B+
     4      C
-    Name: worst_rtg, dtype: object
+    Name: worst_rtg, dtype: ...
 
     """
     ratings_series = consolidate_ratings(

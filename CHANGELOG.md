@@ -6,6 +6,12 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
 
 ## [Unreleased]
 
+### Fixed
+
+- Compatibility with pandas 3.0: `get_ratings_from_scores` now returns `NaN` (instead
+  of `pd.NA`) for invalid short-term scores, in line with long-term scores, and
+  doctests/unit tests no longer depend on the string dtype pandas infers.
+
 ## [0.6.2] - 2025-06-16
 
 ### Improved

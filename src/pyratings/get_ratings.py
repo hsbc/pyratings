@@ -246,7 +246,7 @@ def get_ratings_from_scores(
     3    NaN
     4      D
     5    NaN
-    Name: rtg_Moody, dtype: object
+    Name: rtg_Moody, dtype: ...
 
     Providing a ``pd.Series`` without specifying a `rating_provider`:
 
@@ -261,7 +261,7 @@ def get_ratings_from_scores(
     3    NaN
     4      D
     5    NaN
-    Name: rtg_Moody, dtype: object
+    Name: rtg_Moody, dtype: ...
 
     Converting a ``pd.DataFrame`` with scores:
 
@@ -372,7 +372,7 @@ def get_ratings_from_scores(
                     ].iloc[0]
                 )
             except (IndexError, TypeError):
-                out.append(pd.NA)
+                out.append(np.nan)
         return pd.Series(data=out, name=f"rtg_{rating_provider}")
 
     if isinstance(rating_scores, pd.DataFrame):
@@ -447,7 +447,7 @@ def get_ratings_from_warf(
     3    NaN
     4      D
     5    NaN
-    Name: rtg_Moody, dtype: object
+    Name: rtg_Moody, dtype: ...
 
     Converting a ``pd.DataFrame`` with WARFs:
 
