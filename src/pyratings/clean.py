@@ -123,6 +123,9 @@ def get_pure_ratings(
         return ratings
 
     if isinstance(ratings, pd.Series):
+        # work on a copy, so that the caller's series (values and name) stays intact
+        ratings = ratings.copy()
+
         # identify string occurrences
         isstring = ratings.apply(type).eq(str)
 
