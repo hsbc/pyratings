@@ -15,6 +15,9 @@
 ## Get ratings 
 ::: pyratings.get_ratings
 
+## Rating buckets
+::: pyratings.buckets
+
 ## Aggregate functions
 ::: pyratings.aggregate
 
