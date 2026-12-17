@@ -6,6 +6,12 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
 
 ## [Unreleased]
 
+### Added
+
+- Convenience function `get_port_avg_rating` that cleans, consolidates and translates
+  ratings and returns the portfolio average rating in one step
+  ([#39](https://github.com/hsbc/pyratings/issues/39)).
+
 ## [0.6.2] - 2025-06-16
 
 ### Improved

@@ -12,7 +12,7 @@
 #    See the License for the specific language governing permissions and
 #    limitations under the License.
 
-from pyratings.aggregate import get_weighted_average
+from pyratings.aggregate import get_port_avg_rating, get_weighted_average
 from pyratings.clean import get_pure_ratings
 from pyratings.consolidate import (
     consolidate_ratings,
@@ -36,6 +36,7 @@ __all__ = [
     "consolidate_ratings",
     "get_best_ratings",
     "get_best_scores",
+    "get_port_avg_rating",
     "get_pure_ratings",
     "get_ratings_from_scores",
     "get_ratings_from_warf",
