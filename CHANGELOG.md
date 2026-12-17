@@ -6,6 +6,12 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/en/
 
 ## [Unreleased]
 
+### Added
+
+- Function `get_rating_buckets` to sort long-term ratings into rating categories
+  (e.g. 'AA' for 'AA+'/'AA'/'AA-') or into investment grade / sub-investment grade
+  ([#32](https://github.com/hsbc/pyratings/issues/32)).
+
 ## [0.6.2] - 2025-06-16
 
 ### Improved
